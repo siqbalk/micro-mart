@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AuthService } from './auth.service';
+import { AuthService } from '../services/auth.service';
 import {
   MsalService,
 } from '@azure/msal-angular';
@@ -8,9 +8,8 @@ import {
   standalone: true,
   selector: 'app-login',
   template: `
-    <button (click)="login()">Login with Entra ID</button>
-  `,
-   providers: [AuthService, MsalService] 
+    <button (click)="login()">Login with Entra ID 2</button>
+  `
 })
 export class LoginComponent {
 

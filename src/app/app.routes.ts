@@ -1,10 +1,10 @@
-import { authGuard } from './core/auth/auth.guard';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./core/layout/shell.component')
+      import('./core/layout/shell/shell.component')
         .then(m => m.ShellComponent),
 
     children: [

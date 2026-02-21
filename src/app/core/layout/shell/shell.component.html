@@ -1,0 +1,56 @@
+<div class="layout">
+
+  <!-- 🔷 SIDEBAR -->
+  <aside class="sidebar" *ngIf="auth.isLoggedIn()">
+
+    <div class="logo">
+      🛒 Micromart
+    </div>
+
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/products" routerLinkActive="active">Products</a>
+      <a routerLink="/orders" routerLinkActive="active">Orders</a>
+      <a routerLink="/customers" routerLinkActive="active">Customers</a>
+    </nav>
+
+  </aside>
+
+  <!-- 🔷 MAIN AREA -->
+  <div class="main">
+
+    <!-- 🔷 NAVBAR -->
+    <header class="navbar">
+
+      <div class="left">
+        <span class="menu-icon">☰</span>
+      </div>
+
+      <div class="right">
+
+        <!-- ❌ NOT LOGGED IN -->
+        <button *ngIf="!auth.isLoggedIn()" (click)="auth.login()">
+          Login with Entra ID
+        </button>
+
+        <!-- ✅ LOGGED IN -->
+        <div class="user" *ngIf="auth.isLoggedIn()">
+          <span>
+            👤 {{ user()?.name || user()?.username }}
+          </span>
+
+          <button (click)="logout()">Logout</button>
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- 🔷 PAGE CONTENT -->
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+</div>
